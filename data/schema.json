@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "0.2.0",
+  "appVersion": "0.2.0",
+  "entities": {
+    "UserProfile": ["userId", "learnerName", "experienceLevel", "preferredTone", "confidence", "onboardingComplete", "safetyAcknowledgedAt", "createdAt", "updatedAt"],
+    "GiftDedication": ["dedicationId", "message", "author", "createdAt", "active"],
+    "VehicleProfile": ["profileVersion", "baseline", "components", "changeLog", "updatedAt"],
+    "PracticeSession": ["sessionId", "drillId", "startedAt", "completedAt", "status", "confidenceBefore", "confidenceAfter", "learnerReflection", "instructorObservation", "relatedHelpEventIds", "vehicleProfileVersion"],
+    "HelpEvent": ["helpEventId", "topicId", "occurredAt", "responses", "ruleId", "classification", "confidence", "safetyOverride", "recommendedAction", "recommendedDrillId", "contentVersion", "vehicleProfileVersion"],
+    "SkillRecord": ["skillId", "state", "confidence", "evidenceRefs", "lastPractisedAt", "updatedAt"],
+    "MomNote": ["noteId", "createdAt", "relatedSessionOrSkill", "message", "status", "authorType", "lastEditedAt"],
+    "ContentRecord": ["contentId", "contentType", "version", "status", "technicalReviewer", "reviewedAt", "supersedes"],
+    "Milestone": ["milestoneId", "title", "achievedAt", "evidenceRefs", "displayedAt"],
+    "AppSettings": ["reducedMotion", "textScale", "soundEnabled", "momModePinHash", "reviewerPinHash", "lastBackupAt", "lastRestoreAt", "schemaVersion"]
+  },
+  "migrationPolicy": "Preserve historical records and unknown fields; never silently discard data.",
+  "supportedImportSchemas": ["0.1.0", "0.2.0"]
+}

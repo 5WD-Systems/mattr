@@ -1,0 +1,58 @@
+{
+  "contentId": "DRILL-BITE-POINT-HOLD",
+  "contentType": "PracticeDrill",
+  "version": "0.2.0",
+  "status": "Technical Review",
+  "title": "Bite-point hold",
+  "goal": "Learn where the clutch begins to connect without rushing the pedal.",
+  "whyItMatters": "Recognizing the beginning of engagement supports smoother launches and reduces the urge to compensate with excessive engine speed or prolonged slipping.",
+  "estimatedDuration": "10–15 minutes",
+  "repetitionTarget": "Up to five controlled repetitions",
+  "requirements": [
+    "Vehicle parked in a large, level, traffic-free area",
+    "Qualified supervising driver present",
+    "Seat, mirrors, and parking brake checked",
+    "Phone used only while safely parked"
+  ],
+  "vehicleSetup": [
+    "Confirm the transmission is in neutral before starting",
+    "Confirm the clutch configuration is not being assumed",
+    "Use cautious guidance if the clutch or flywheel is unknown or suspected aftermarket"
+  ],
+  "steps": [
+    "Start in neutral with the parking brake applied.",
+    "Press the clutch fully and select first gear.",
+    "Release the parking brake only when the supervisor confirms the area is clear.",
+    "Slowly raise the clutch until the engine note changes or the car just begins to load.",
+    "Hold briefly, then press the clutch fully again and stop safely.",
+    "Repeat up to five times. Do not add speed or rush."
+  ],
+  "successIndicators": [
+    "The beginning of engagement is easier to recognize",
+    "The vehicle does not jump suddenly",
+    "The clutch is not held slipping for a prolonged period",
+    "The learner can stop the repetition calmly"
+  ],
+  "stopConditions": [
+    "Strong burning smell",
+    "Smoke",
+    "Grinding",
+    "Sudden pedal change",
+    "Severe vibration or new noise",
+    "Supervisor directs a stop"
+  ],
+  "success": "You can find the beginning of engagement without a sudden jump or prolonged slipping.",
+  "reflection": [
+    "How easy was the bite point to recognize?",
+    "Did the engagement feel gradual or abrupt?",
+    "Do you want to repeat this drill next time?"
+  ],
+  "recommendedNextStep": "Repeat until the engagement point is recognizable, then move to controlled launches after technical approval.",
+  "searchAliases": ["bite point", "clutch engagement", "find clutch", "practice clutch"],
+  "technicalReview": {
+    "reviewer": null,
+    "reviewedAt": null,
+    "references": [],
+    "result": "Pending"
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "contentId": "HELP-STALL-LAUNCH",
+  "contentType": "HelpTopic",
+  "version": "0.2.0",
+  "title": "I stalled while trying to move",
+  "status": "Technical Review",
+  "owner": "MATTR project owner",
+  "learnerPhrases": [
+    "I stalled",
+    "The engine died when I tried to go",
+    "The car stopped as I lifted the clutch"
+  ],
+  "searchAliases": ["stalled", "engine died", "car shut off", "launch stall", "staled"],
+  "scope": {
+    "included": ["Stall during an attempted launch from rest"],
+    "excluded": ["Stall while stopping", "Stall during a shift", "Engine fault diagnosis"],
+    "preconditions": ["Vehicle is safely parked before app interaction"]
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "text": "Did the engine stop before the car began moving?",
+      "responses": ["Yes", "No", "I'm not sure"],
+      "reason": "Distinguishes an early launch stall from a stall after movement began."
+    },
+    {
+      "id": "Q2",
+      "text": "Did you notice smoke, a strong burning smell, grinding, or a severe new noise?",
+      "responses": ["Yes", "No", "I'm not sure"],
+      "reason": "Checks for an immediate safety or inspection override."
+    },
+    {
+      "id": "Q3",
+      "text": "Did the clutch pedal feel suddenly different from earlier in the session?",
+      "responses": ["Yes", "No", "I'm not sure"],
+      "reason": "Checks for a possible mechanical change requiring inspection."
+    },
+    {
+      "id": "Q4",
+      "text": "Were you releasing the clutch while using little or no throttle?",
+      "responses": ["Yes", "No", "I'm not sure"],
+      "reason": "Supports a bounded technique classification without assuming the vehicle configuration."
+    }
+  ],
+  "questionFlow": {
+    "start": "Q1",
+    "transitions": {
+      "Q1": {
+        "*": {"nextQuestionId": "Q2"}
+      },
+      "Q2": {
+        "Yes": {"resultRuleId": "R-SAFE-1"},
+        "No": {"nextQuestionId": "Q3"},
+        "I'm not sure": {"nextQuestionId": "Q3"}
+      },
+      "Q3": {
+        "Yes": {"resultRuleId": "R-SAFE-2"},
+        "No": {"nextQuestionId": "Q4"},
+        "I'm not sure": {"nextQuestionId": "Q4"}
+      },
+      "Q4": {
+        "*": {"evaluate": true}
+      }
+    }
+  },
+  "rules": [
+    {
+      "id": "R-SAFE-1",
+      "if": {"Q2": "Yes"},
+      "classification": "Immediate stop-driving concern",
+      "confidence": "High",
+      "safetyOverride": "Stop practising. Park safely, switch the engine off, and have the vehicle checked before continuing.",
+      "explanation": "A strong smell, smoke, grinding, or a severe new noise is not treated as a normal practice result.",
+      "why": "Those signs can indicate excessive heat, contact, or another condition that should not be tested repeatedly.",
+      "action": "Do not attempt another launch.",
+      "doNot": "Do not repeat the manoeuvre to see whether the condition goes away.",
+      "inspectionThreshold": "Arrange qualified inspection before further practice, especially if smoke, grinding, persistent odour, or a severe new noise occurred.",
+      "linkedDrillId": null
+    },
+    {
+      "id": "R-SAFE-2",
+      "if": {"Q3": "Yes"},
+      "classification": "Possible mechanical concern",
+      "confidence": "Moderate",
+      "safetyOverride": "Stop the practice session and arrange an inspection before further practice.",
+      "explanation": "A sudden change in clutch-pedal feel should not be classified as technique-only.",
+      "why": "A new pedal change may reflect a clutch-control, hydraulic, linkage, or related mechanical issue.",
+      "action": "Do not keep testing the clutch.",
+      "doNot": "Do not force the pedal, shifter, or repeated launches.",
+      "inspectionThreshold": "Inspection is required before the next practice session if the pedal remains different or the change was sudden.",
+      "linkedDrillId": null
+    },
+    {
+      "id": "R-TECH-1",
+      "if": {"Q1": "Yes", "Q2": "No", "Q3": "No", "Q4": "Yes"},
+      "classification": "Likely learning or technique issue",
+      "confidence": "Moderate",
+      "safetyOverride": null,
+      "explanation": "The engine most likely dropped below a sustainable speed while the clutch was beginning to connect.",
+      "why": "Releasing through the engagement point with little or no throttle can load the engine faster than it can maintain idle speed.",
+      "action": "Practise five slow bite-point holds in a safe, level area with a qualified supervising driver.",
+      "doNot": "Do not use high engine speed or prolonged clutch slipping to prevent a stall.",
+      "inspectionThreshold": "Stop and seek help if a strong smell, smoke, grinding, severe vibration, sudden pedal change, or new abnormal noise appears.",
+      "linkedDrillId": "DRILL-BITE-POINT-HOLD"
+    },
+    {
+      "id": "R-TECH-2",
+      "if": {"Q1": "No", "Q2": "No", "Q3": "No"},
+      "classification": "Likely learning or technique issue",
+      "confidence": "Low",
+      "safetyOverride": null,
+      "explanation": "The stall happened after the vehicle began moving, so the exact timing is less clear from these answers.",
+      "why": "Clutch release, throttle reduction, or load may have changed after movement began. The current vehicle configuration also affects confidence.",
+      "action": "Use a calm stall-recovery reset, then complete the bite-point hold drill before another launch.",
+      "doNot": "Do not rush the restart or repeat the same attempt under pressure.",
+      "inspectionThreshold": "Stop and seek help if the problem repeats with grinding, a persistent burning smell, sudden pedal change, severe vibration, or a new abnormal noise.",
+      "linkedDrillId": "DRILL-BITE-POINT-HOLD"
+    },
+    {
+      "id": "R-UNKNOWN",
+      "else": true,
+      "classification": "Insufficient information",
+      "confidence": "Low",
+      "safetyOverride": null,
+      "explanation": "The answers do not support a safe technique-only conclusion.",
+      "why": "One or more important details are unknown or conflict with a bounded classification.",
+      "action": "Pause the session and ask a qualified supervisor to observe the next attempt.",
+      "doNot": "Do not guess at the cause or repeat high-effort attempts.",
+      "inspectionThreshold": "Do not continue if any smell, smoke, grinding, sudden pedal change, severe vibration, warning light with abnormal behaviour, or new severe noise is present.",
+      "linkedDrillId": null
+    }
+  ],
+  "vehicleModifiers": {
+    "clutchConfirmedFactory": "The clutch is recorded as confirmed factory configuration. Guidance remains general until the technical review is complete.",
+    "clutchConfirmedAftermarket": "A confirmed aftermarket clutch may engage more abruptly or over a narrower pedal range. Component-specific advice requires reviewed manufacturer information.",
+    "clutchSuspected": "This vehicle may have an aftermarket clutch. Engagement may differ from factory behaviour, so confidence is reduced.",
+    "clutchUnknown": "The clutch configuration is unknown. Guidance remains general and cautious."
+  },
+  "prohibitedAdvice": [
+    "Do not recommend repeated high-rpm launches.",
+    "Do not identify the clutch type without evidence.",
+    "Do not weaken a safety escalation because the learner is confident."
+  ],
+  "linkedDrillId": "DRILL-BITE-POINT-HOLD",
+  "relatedLessonIds": ["LESSON-BITE-POINT"],
+  "relatedGlossaryTerms": ["Bite point", "Clutch", "Stall", "Neutral"],
+  "technicalReview": {
+    "reviewer": null,
+    "reviewedAt": null,
+    "references": [],
+    "result": "Pending"
+  },
+  "testCases": [
+    {"id": "TC-01", "answers": {"Q1": "Yes", "Q2": "Yes"}, "expectedRuleId": "R-SAFE-1"},
+    {"id": "TC-02", "answers": {"Q1": "Yes", "Q2": "No", "Q3": "Yes"}, "expectedRuleId": "R-SAFE-2"},
+    {"id": "TC-03", "answers": {"Q1": "Yes", "Q2": "No", "Q3": "No", "Q4": "Yes"}, "expectedRuleId": "R-TECH-1"},
+    {"id": "TC-04", "answers": {"Q1": "No", "Q2": "No", "Q3": "No", "Q4": "No"}, "expectedRuleId": "R-TECH-2"},
+    {"id": "TC-05", "answers": {"Q1": "I'm not sure", "Q2": "I'm not sure", "Q3": "I'm not sure", "Q4": "I'm not sure"}, "expectedRuleId": "R-UNKNOWN"}
+  ]
+}

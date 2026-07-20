@@ -1,0 +1,57 @@
+[
+  {
+    "term": "Bite point",
+    "definition": "The small part of clutch-pedal travel where the clutch begins connecting the engine to the transmission.",
+    "whyItMatters": "Recognizing it supports smoother starts.",
+    "whatYouMayNotice": "A change in engine note, vehicle load, or slight movement.",
+    "relatedLessonId": "LESSON-BITE-POINT",
+    "relatedHelpTopicId": "HELP-STALL-LAUNCH",
+    "vehicleNote": "The pedal position and engagement width may differ with an aftermarket clutch.",
+    "aliases": ["engagement point", "clutch grab point", "friction point"],
+    "status": "Technical Review"
+  },
+  {
+    "term": "Clutch",
+    "definition": "The component that connects and disconnects engine power from the transmission while starting and shifting.",
+    "whyItMatters": "It allows controlled starts and gear changes.",
+    "whatYouMayNotice": "Pedal effort and a change in connection as the pedal moves.",
+    "relatedLessonId": "LESSON-BITE-POINT",
+    "relatedHelpTopicId": "HELP-STALL-LAUNCH",
+    "vehicleNote": "The exact clutch configuration is unknown until confirmed.",
+    "aliases": ["clutch pedal"],
+    "status": "Technical Review"
+  },
+  {
+    "term": "Stall",
+    "definition": "When engine speed drops too low and the engine stops running.",
+    "whyItMatters": "It is a common learning event but can also require more questions when other warning signs are present.",
+    "whatYouMayNotice": "The engine stops, dashboard lights may appear, and power assistance may change.",
+    "relatedLessonId": "LESSON-BITE-POINT",
+    "relatedHelpTopicId": "HELP-STALL-LAUNCH",
+    "vehicleNote": "Vehicle configuration can affect how easily engine speed drops during engagement.",
+    "aliases": ["engine died", "car shut off", "staled"],
+    "status": "Technical Review"
+  },
+  {
+    "term": "Neutral",
+    "definition": "A transmission position where no drive gear is selected.",
+    "whyItMatters": "Neutral confirmation is part of safe setup and recovery.",
+    "whatYouMayNotice": "The shifter moves side to side within the neutral gate.",
+    "relatedLessonId": "LESSON-MEET-STI",
+    "relatedHelpTopicId": "HELP-STALL-LAUNCH",
+    "vehicleNote": "Use the confirmed STI six-speed shift pattern.",
+    "aliases": ["no gear", "out of gear"],
+    "status": "Technical Review"
+  },
+  {
+    "term": "DCCD",
+    "definition": "Driver Controlled Centre Differential, the STI system that manages centre-differential behaviour.",
+    "whyItMatters": "It is an STI-specific control that should be understood conservatively by a beginner.",
+    "whatYouMayNotice": "A dashboard indication and a control for centre-differential settings.",
+    "relatedLessonId": "LESSON-MEET-STI",
+    "relatedHelpTopicId": null,
+    "vehicleNote": "Beginner guidance does not require frequent adjustment.",
+    "aliases": ["center differential", "centre diff", "diff control"],
+    "status": "Technical Review"
+  }
+]

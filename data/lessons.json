@@ -1,0 +1,24 @@
+[
+  {
+    "contentId": "LESSON-MEET-STI",
+    "contentType": "Lesson",
+    "version": "0.2.0",
+    "status": "Technical Review",
+    "title": "Meet Your STI",
+    "objective": "Identify the primary controls and the confirmed vehicle baseline before practice.",
+    "relatedDrillId": "DRILL-BITE-POINT-HOLD",
+    "relatedHelpTopicIds": ["HELP-STALL-LAUNCH"],
+    "searchAliases": ["controls", "2015 STI", "DCCD", "pedals", "shifter"]
+  },
+  {
+    "contentId": "LESSON-BITE-POINT",
+    "contentType": "Lesson",
+    "version": "0.2.0",
+    "status": "Technical Review",
+    "title": "Finding the bite point",
+    "objective": "Recognize the beginning of clutch engagement without assuming a factory clutch.",
+    "relatedDrillId": "DRILL-BITE-POINT-HOLD",
+    "relatedHelpTopicIds": ["HELP-STALL-LAUNCH"],
+    "searchAliases": ["clutch engagement", "bite point", "friction point"]
+  }
+]
